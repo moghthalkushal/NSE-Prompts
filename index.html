@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Prompt Library | India (NSE/BSE)</title>
+    <meta name="description" content="A curated collection of India (NSE/BSE) specific prompts for financial analysis using LLMs.">
+    
+    <!-- Tailwind CSS for rapid styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom Scrollbar for code blocks */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Toast Animation */
+        @keyframes slideIn {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+        .toast {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+        .toast.hiding {
+            animation: fadeOut 0.3s ease-in forwards;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-orange-600 to-orange-700 rounded-lg flex items-center justify-center text-white font-bold text-xs shadow-md">NSE</div>
+                <h1 class="font-bold text-lg tracking-tight">Prompt Library</h1>
+            </div>
+            <a href="https://github.com/moghthalkushal" target="_blank" class="text-sm text-slate-500 hover:text-orange-700 font-medium transition-colors">
+                About
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-3xl mx-auto px-4 py-8 space-y-8">
+
+        <!-- Intro Card -->
+        <div class="bg-gradient-to-r from-orange-600 to-orange-700 rounded-2xl p-6 text-white shadow-lg shadow-orange-900/10">
+            <h2 class="text-2xl font-bold mb-2">Indian Market Analyst</h2>
+            <p class="text-orange-100 mb-6">Master prompts tailored for <strong>NSE/BSE</strong> (Equity, Technicals, Mutual Funds). Optimized for ChatGPT, Claude, and Gemini.</p>
+            
+            <!-- Search Input -->
+            <div class="relative">
+                <svg class="absolute left-3 top-3.5 w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                <input type="text" id="searchInput" placeholder="Search prompts (e.g., 'Dividend', 'Small Cap', 'Technical')..." 
+                    class="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-orange-500/30 transition-shadow font-medium">
+            </div>
+        </div>
+
+        <!-- Prompts Container -->
+        <div id="promptsList" class="space-y-6">
+            <!-- Prompts will be injected here via JS -->
+        </div>
+
+        <!-- Global Add-on Section -->
+        <div class="mt-12 pt-8 border-t border-slate-200">
+            <div class="bg-slate-900 rounded-2xl p-6 text-slate-200 shadow-xl">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Global Rule Injection
+                    </h3>
+                    <button onclick="copyToClipboard('global-rules')" class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-lg transition-colors border border-slate-700 font-medium">
+                        Copy Rules
+                    </button>
+                </div>
+                <p class="text-sm text-slate-400 mb-4">Paste this at the end of *any* prompt above to enforce strict output formatting and fact-checking.</p>
+                <div class="bg-black/50 rounded-xl p-4 border border-slate-700 overflow-x-auto">
+                    <pre id="global-rules" class="font-mono text-xs text-green-400 whitespace-pre-wrap">Rules:
+1. Separate facts vs assumptions.
+2. Start with bear case first.
+3. If data is missing, say Unknown + list what to verify (annual report, investor presentation, Appendix 4C/Concalls, Exchange announcements).
+4. End with a 10-point verification checklist.
+5. If you tell me your goal (e.g., High Dividend, Small-cap discovery, Technical Swing), I’ll tailor one “master prompt” that always outputs in your preferred structure.</pre>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-slate-400 text-sm">
+        <p>Use these prompts with caution. LLMs can hallucinate financial data.</p>
+        <p class="mt-2">Always verify against source documents.</p>
+        <div class="mt-8 pt-6 border-t border-slate-200 w-full max-w-xs mx-auto">
+            <p class="text-xs text-slate-500">
+                Created by 
+                <a href="https://github.com/moghthalkushal" target="_blank" class="font-medium text-orange-600 hover:text-orange-800 hover:underline transition-colors">
+                    @moghthalkushal
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 hidden z-50">
+        <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span class="font-medium">Copied to clipboard</span>
+    </div>
+
+    <!-- Data & Script -->
+    <script>
+        const prompts = [
+            {
+                id: 1,
+                title: "India Equity Screener",
+                tags: ["India", "Fundamental", "Screening"],
+                content: `You are a senior Indian equity research analyst covering NSE/BSE. Build a stock screening report for my profile and return Top 15 candidates (NSE ticker preferred; add BSE code if relevant).
+My profile:
+Risk: [Low/Med/High] | Horizon: [1–3y / 3–5y / 5y+] | Style: [Value/GARP/Growth/Dividend]
+Capital: [₹] | SIP/One-time: [ ] | Sector preferences: [ ] | Avoid: [ ]
+
+Screening filters (must apply):
+1. ROCE/ROE trend (5Y), Sales & PAT CAGR (5Y), OPM trend
+2. Debt/Equity, Interest coverage, CFO vs PAT quality
+3. Promoter holding trend (8 quarters) + promoter pledge % (flag if rising/high)
+4. Related party transactions / auditor remarks (flag)
+5. Valuation vs own history: PE/PB/EV-EBITDA vs 5Y median + vs sector peers
+
+India-specific risk checks:
+- Cyclicality (commodity/FX sensitivity), import dependence, export exposure
+- Regulatory risks (SEBI/RBI/NPAs where relevant), litigation/news overhang
+- Corporate governance red flags: frequent CFO resignations, qualified audit, equity dilution, pledge, pledge invocation history
+
+Output format:
+1. Summary table (Ticker, Sector, Market Cap, ROCE, 5Y Sales CAGR, 5Y PAT CAGR, D/E, Pledge, Valuation vs 5Y, 1-line thesis)
+2. For each pick: bull/base/bear thesis + key risks + “what must go right”
+3. Entry zones: provide 3 staggered buy levels + invalidation level (not a trading call; just levels based on valuation + support)
+4. “Reject list”: top 10 that almost qualified but failed and why
+
+If any data is unknown, state assumptions clearly and list what I should verify (e.g., Screener, annual report, concalls).`
+            },
+            {
+                id: 2,
+                title: "India DCF + Relative Val.",
+                tags: ["India", "Valuation", "DCF"],
+                content: `You are a valuation specialist for Indian listed equities. Do a DCF + relative valuation cross-check for: [Company Name] [NSE/BSE ticker].
+Required India context: incorporate working capital cycle, capex intensity, cyclicality, and India risk premium.
+
+Build:
+1. 5-year revenue model with explicit drivers (volume/price, capacity, utilization, mix)
+2. EBIT margin bridge (raw material, freight, wage, operating leverage)
+3. FCFF with: tax rate, reinvestment, working capital changes
+4. WACC: risk-free proxy, equity risk premium, beta assumption, small-cap premium if applicable
+5. Terminal value: perpetuity + exit multiple (justify multiple using Indian peers)
+6. Sensitivity: discount rate × terminal growth; plus margin × revenue CAGR
+
+Add 3 India checks:
+- Promoter pledge and governance discount (if any)
+- Cash conversion: CFO vs PAT, receivables days, inventory days
+- Contingent liabilities / related party % of revenue
+
+Deliver: valuation memo with tables + conclusion: undervalued/fair/overvalued; list top 5 assumptions that can break the model.`
+            },
+            {
+                id: 3,
+                title: "India Portfolio Risk",
+                tags: ["India", "Risk", "Heatmap"],
+                content: `Act as a portfolio risk analyst for an Indian resident investor. My holdings are below (weights + entry prices). Create a risk heatmap and risk actions.
+Holdings: [Ticker – weight – avg buy – horizon – conviction]
+
+Analyze:
+1. Sector and factor concentration (beta, momentum, value, quality)
+2. Correlation matrix (approximate if needed) + “hidden overlap” (same macro driver)
+3. Liquidity risk (impact cost, lower circuits risk for smallcaps)
+4. Downside scenarios: INR depreciation, crude spike, rate hikes, recession, China supply shock
+5. 2008/2020 style stress (proxy drawdowns)
+6. Position sizing suggestions + hedging ideas (Index hedge conceptually; no execution steps)
+
+Output: 1-page summary + action list: reduce/add/hold + why.`
+            },
+            {
+                id: 4,
+                title: "India Portfolio Builder",
+                tags: ["India", "Allocation", "Tax"],
+                content: `You are a portfolio strategist for Indian investors. Build a portfolio for:
+Age [ ], income [ ], goals [ ], horizon [ ], risk [ ], monthly invest [₹], lumpsum [₹].
+
+Construct an allocation across:
+1. Indian equities (large/mid/small), debt, gold, global exposure, cash buffer
+2. Suggest Indian instruments: index funds/ETFs/mutual funds (no need for exact schemes if unsure—give categories + what to look for)
+3. Include: expected return range, worst-year drawdown estimate, rebalancing rules, SIP plan, and a simple IPS (investment policy statement).
+4. Add India tax notes at a high level (equity vs debt vs gold), and what I should confirm with a CA.`
+            },
+            {
+                id: 5,
+                title: "India Technical + Price Action",
+                tags: ["India", "Technical", "Trading"],
+                content: `You are a technical analyst for NSE/BSE. Analyze [Ticker] for swing/positional (not intraday).
+
+Provide: trend (D/W/M), support/resistance zones, MAs (20/50/200), RSI/MACD, volume structure, breakouts/fakeouts.
+India-specific: note events that often move the stock (results, concalls, block deals, promoter selling, index inclusion).
+
+Output: trade-plan style summary: setup quality score, invalidation level, and 2 profit-taking zones.`
+            },
+            {
+                id: 6,
+                title: "India Dividend + Income",
+                tags: ["India", "Dividend", "Income"],
+                content: `Build a dividend + cashflow portfolio from Indian stocks. Target: stable income + inflation protection.
+Inputs: capital ₹[ ], monthly income target ₹[ ], risk [ ], time horizon [ ].
+
+For each pick: dividend yield, payout ratio, FCF coverage, cyclicality risk, promoter pledge, and dividend stability trend.
+
+Output:
+1. 12–18 stocks with weights
+2. “Safety bucket” vs “growth income bucket”
+3. Projected annual income range + top 10 risks to income.`
+            },
+            {
+                id: 7,
+                title: "India Competitive Moat",
+                tags: ["India", "Moat", "Strategy"],
+                content: `You are doing a Bain-style competitive analysis for an Indian sector: [Sector].
+Compare 5–8 listed players. Include: capacity/scale, pricing power, distribution, brand, switching costs, regulation, raw material dependency, export exposure, and management capital allocation.
+
+Output: comparison table + pick 1 winner + 1 contrarian bet + catalysts for next 12 months + key disconfirming evidence to watch.`
+            },
+            {
+                id: 8,
+                title: "India Quant / Pattern Finder",
+                tags: ["India", "Quant", "FII/DII"],
+                content: `You are a quant researcher focusing on Indian equities. For [Ticker], find patterns around:
+
+1. Results dates + guidance changes
+2. FII/DII flow regimes and correlation with the stock
+3. Budget / RBI policy days / crude / USDINR sensitivity
+4. Insider/promoter transactions, pledge changes
+
+Deliver: “patterns worth watching” + what data I should pull to verify (deliverables list).`
+            },
+            {
+                id: 9,
+                title: "India Macro Impact",
+                tags: ["India", "Macro", "RBI"],
+                content: `As a macro strategist for Indian markets, explain how current conditions affect my portfolio.
+Include: RBI stance & liquidity, inflation, crude, INR, fiscal/budget themes, monsoon/agri, global recession risk, China supply chain, US rates.
+
+Output: sector winners/losers + 5 portfolio adjustments + timeline (1–3m, 3–12m).`
+            },
+            {
+                id: 10,
+                title: "India Earnings & Concall Intel",
+                tags: ["India", "Concall", "Results"],
+                content: `You are an India sell-side analyst. For [Company], summarize the last 4 quarters: results + concall highlights.
+Extract: demand, pricing, margins, capex, working capital, guidance, key risks, and management tone shifts.
+
+Output:
+1. KPI table (Revenue, EBITDA, PAT, margins, CFO)
+2. “Management said / What it implies / What I must verify”
+3. Red flags + next quarter watchlist questions.`
+            }
+        ];
+
+        // Render Prompts
+        const promptsList = document.getElementById('promptsList');
+        const searchInput = document.getElementById('searchInput');
+
+        function renderPrompts(filterText = '') {
+            promptsList.innerHTML = '';
+            
+            const filtered = prompts.filter(p => 
+                p.title.toLowerCase().includes(filterText.toLowerCase()) || 
+                p.tags.some(tag => tag.toLowerCase().includes(filterText.toLowerCase())) ||
+                p.content.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                promptsList.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <p class="text-lg">No prompts found matching "${filterText}"</p>
+                    </div>`;
+                return;
+            }
+
+            filtered.forEach(prompt => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden";
+                
+                card.innerHTML = `
+                    <div class="p-5 border-b border-slate-100 flex justify-between items-start">
+                        <div>
+                            <div class="flex items-center gap-3 mb-1">
+                                <span class="bg-blue-100 text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full">#${prompt.id}</span>
+                                <h3 class="font-bold text-lg text-slate-800">${prompt.title}</h3>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mt-2">
+                                ${prompt.tags.map(tag => `<span class="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded border border-slate-200">${tag}</span>`).join('')}
+                            </div>
+                        </div>
+                        <button onclick="copyToClipboard('prompt-${prompt.id}')" class="group flex items-center gap-2 bg-slate-50 hover:bg-orange-50 text-slate-600 hover:text-orange-700 border border-slate-200 hover:border-orange-200 px-4 py-2 rounded-lg transition-all active:scale-95">
+                            <span class="text-sm font-medium">Copy</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        </button>
+                    </div>
+                    <div class="p-0 bg-slate-50/50">
+                        <pre id="prompt-${prompt.id}" class="p-5 font-mono text-sm text-slate-700 whitespace-pre-wrap leading-relaxed overflow-x-auto custom-scrollbar border-l-4 border-transparent hover:border-orange-300 transition-colors">${prompt.content}</pre>
+                    </div>
+                `;
+                promptsList.appendChild(card);
+            });
+        }
+
+        // Copy Logic
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showToast();
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("Copy");
+                textArea.remove();
+                showToast();
+            });
+        }
+
+        // Toast Logic
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden', 'hiding');
+            
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('hiding');
+                }, 300);
+            }, 2000);
+        }
+
+        // Search Listener
+        searchInput.addEventListener('input', (e) => {
+            renderPrompts(e.target.value);
+        });
+
+        // Initial Render
+        renderPrompts();
+
+    </script>
+</body>
+</html>
